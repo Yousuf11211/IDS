@@ -85,7 +85,7 @@ def synthetic_row(rng, index, timestamp, features):
     return row
 
 
-def generate(config, rows=100, seed=42):
+def generate(config, rows=20, seed=42):
     if rows < 1:
         raise ValueError("rows must be positive")
     features = load_features(config)
@@ -115,7 +115,7 @@ def generate(config, rows=100, seed=42):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, default=ROOT / 'config/pipeline.toml')
-    parser.add_argument('--rows', type=int, default=100)
+    parser.add_argument('--rows', type=int, default=20)
     parser.add_argument('--seed', type=int, default=42)
     args = parser.parse_args(argv)
     if args.rows < 1:
