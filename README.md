@@ -1,4 +1,4 @@
-# 🛡️ IDS — Explainable Intrusion Detection System
+#  IDS — Explainable Intrusion Detection System
 
 > **Network flow monitoring and incident response**
 >
@@ -11,7 +11,7 @@
 
 ---
 
-## 📖 Table of Contents
+##  Table of Contents
 
 - [Overview](#-overview)
 - [Features](#-features)
@@ -32,7 +32,7 @@
 
 ---
 
-## 🎯 Overview
+##  Overview
 
 IDS turns exported network-flow measurements into records that an analyst can investigate. A Python worker classifies incoming CSV rows and writes the results to SQL Server. The ASP.NET Core application reads those records into a live feed, detection history, and incident workflows. A second Python worker explains eligible detections in the background.
 
@@ -40,7 +40,7 @@ The operational model comes from the Raw_Script_DPT research project. With a com
 
 ---
 
-## ✨ Features
+##  Features
 
 - **CSV intake** validates headers, tracks imports and rows, and moves files into archive, duplicate, or quarantine directories according to their outcome.
 - **Two-stage detection** scores every flow for malicious activity and assigns an attack category to flows that pass the binary threshold.
@@ -50,7 +50,7 @@ The operational model comes from the Raw_Script_DPT research project. With a com
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ```text
 Flow CSV → incoming/ → Python detection worker → SQL Server
@@ -67,7 +67,7 @@ The web host and the two workers are three independently started processes. SQL 
 
 ---
 
-## 🧠 Detection Models
+##  Detection Models
 
 | Stage | Input | Decision |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ The feature list defines model order even when CSV columns arrive in a different
 
 ---
 
-## 🚀 Installation
+##  Installation
 
 1. **Get the project and build the web host.** The local setup uses the .NET 8 SDK, SQL Server, Windows Python 3.11 or later, and Microsoft ODBC Driver 18 or 17 for SQL Server. Run in PowerShell.
 
@@ -115,7 +115,7 @@ The feature list defines model order even when CSV columns arrive in a different
 
 ---
 
-## 🔧 Essential Commands
+##  Essential Commands
 
 | Where to run it | Command | Purpose |
 | --- | --- | --- |
@@ -130,7 +130,7 @@ Activate the worker environment in each Python terminal. Leave the web host and 
 
 ---
 
-## 💻 Usage and Web Interface
+##  Usage and Web Interface
 
 1. Open `https://localhost:7157`, sign in, and complete the account setup prompted for your role.
 2. In a fourth terminal with the worker environment active, run `python generate_csv.py --rows 100 --seed 42` from `pipeline/`. This creates a synthetic CSV and ready marker. The detector saves the resulting classifications in the selected database.
@@ -140,7 +140,7 @@ Activate the worker environment in each Python terminal. Leave the web host and 
 
 ---
 
-## 🔒 Security and Troubleshooting
+##  Security and Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
@@ -153,7 +153,7 @@ Identity roles govern access to operator screens and administrative actions. Kee
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 | Component | Technologies |
 | --- | --- |
@@ -164,37 +164,37 @@ Identity roles govern access to operator screens and administrative actions. Kee
 
 ---
 
-## 📚 Educational Value
+##  Educational Value
 
 Follow one imported row through the binary decision, family prediction, explanation queue, and incident history. The same example shows why model confidence, a feature's contribution, and an analyst's decision to escalate answer different questions.
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 For changes to detection or inspection, include the input shape, affected stage, and expected operator-visible result. Run `dotnet test IDS.sln` from the repository root and `python -m unittest discover -s tests -v` from the activated pipeline environment. Some integration checks require a configured SQL Server or browser. [Pipeline tests and setup](pipeline/README.md)
 
 ---
 
-## 📄 License
+##  License
 
 The repository has no top-level license file. Bundled frontend libraries carry their own license notices.
 
 ---
 
-## ⚠️ Disclaimer
+##  Disclaimer
 
 The CSV generator writes synthetic flows into the normal import queue. Use a dedicated development database when demonstrating the dashboard so those detections stay out of operational reports.
 
 ---
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 The detector release and benign reference profile come from the Raw_Script_DPT flow research. XGBoost supplies the classifiers and SHAP supplies the feature attributions.
 
 ---
 
-## 📞 Contact and Support
+##  Contact and Support
 
 For setup questions, include the failing preflight command and a sanitized error message. [Email the maintainer](mailto:yousuffuddin2003@gmail.com)
 
