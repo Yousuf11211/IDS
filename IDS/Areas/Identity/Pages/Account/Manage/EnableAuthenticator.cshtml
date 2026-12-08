@@ -21,7 +21,7 @@
         <p>Scan this QR code in your authenticator app or add it with the manual key.</p>
         <img class="mw-100 rounded d-block mb-3" src="@Model.QrImage" alt="Authenticator enrollment QR code">
         <p>Manual key <code class="text-break">@Model.SharedKey</code></p>
-        <form method="post" data-confirm="Enable your authenticator with this enrollment?">
+        <form method="post" asp-page="./EnableAuthenticator" data-confirm="Enable your authenticator with this enrollment?">
             <label asp-for="Password" class="form-label">Current password</label>
             <input asp-for="Password" class="form-control mb-3" autocomplete="current-password" required>
             <label asp-for="Code" class="form-label">Six-digit authenticator code</label>
